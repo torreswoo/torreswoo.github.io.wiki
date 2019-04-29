@@ -63,6 +63,15 @@ class Cafe {
   }
 }
 ```
+```scala
+case class Charge(cc: CreditCard, amount: Double) {
+  def combine(other): Charge = 
+    if(cc == other.cc)
+      Charge(cc, amount + other.amount)
+    else
+      throw new Exception("Can't combine charge to different cards")
+}
+```
 - `buyCoffee`가 `Coffee`뿐 아니라 **청구건을 하나의 값으로 반환**하도록 프로그램 수정
 - 청구건의 **생성** 문제가 청구건의 **처리** 또는 **연동** 문제와 분리됨
 
